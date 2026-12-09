@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173d35">
+  <meta name="description" content="Application de gestion de la maintenance BRIMATEC">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <title>BRIMATEC Maintenance</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Arial,sans-serif;background:#f2f5f4;color:#20312c}
+    header{height:54px;background:#173d35;color:#fff;display:flex;align-items:center;padding:0 16px;font-weight:700}
+    header small{margin-inline-start:auto;font-weight:400;color:#dceae4}
+    main{height:calc(100% - 54px);position:relative}
+    iframe{width:100%;height:100%;border:0;background:#fff}
+    #setup{max-width:650px;margin:28px auto;padding:22px;background:#fff;border-radius:12px;box-shadow:0 2px 12px #0001}
+    input{width:100%;padding:12px;border:1px solid #aabbb2;border-radius:8px;font-size:16px;margin:8px 0}
+    button{padding:12px 18px;border:0;border-radius:8px;background:#18734e;color:white;font-weight:bold;font-size:15px}
+    .hint{font-size:13px;line-height:1.6;color:#607169}
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+  <header>BRIMATEC <small>Maintenance</small></header>
+  <main>
+    <section id="setup">
+      <h2>Configuration de BRIMATEC Maintenance</h2>
+      <p>Collez ci-dessous le lien de déploiement Google Apps Script se terminant par <b>/exec</b>.</p>
+      <input id="appUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+      <button id="save">Enregistrer et ouvrir l'application</button>
+      <p class="hint">Le lien est conservé sur cet appareil. L'application nécessite une connexion Internet pour communiquer avec Google Sheets.</p>
+    </section>
+    <iframe id="app" class="hidden" title="BRIMATEC Maintenance" allow="clipboard-read; clipboard-write"></iframe>
+  </main>
+  <script>
+    const KEY = "brimatec_apps_script_url";
+    const input = document.getElementById("appUrl");
+    const setup = document.getElementById("setup");
+    const frame = document.getElementById("app");
+
+    function validUrl(value) {
+      try {
+        const u = new URL(value);
+        return u.protocol === "https:" &&
+          u.hostname === "script.google.com" &&
+          u.pathname.includes("/macros/s/") &&
+          u.pathname.endsWith("/exec");
+      } catch(e) { return false; }
+    }
+    function openApp(value) {
+      if (!validUrl(value)) {
+        setup.classList.remove("hidden");
+        frame.classList.add("hidden");
+        alert("Lien invalide. Utilisez le lien Google Apps Script se terminant par /exec.");
+        return;
+      }
+      localStorage.setItem(KEY, value);
+      frame.src = value;
+      setup.classList.add("hidden");
+      frame.classList.remove("hidden");
+    }
+    document.getElementById("save").addEventListener("click", () => openApp(input.value.trim()));
+    const saved = localStorage.getItem(KEY);
+    if (saved) {
+      input.value = saved;
+      openApp(saved);
+    }
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(err => console.warn("SW:", err));
+      });
+    }
+  </script>
+</body>
+</html>

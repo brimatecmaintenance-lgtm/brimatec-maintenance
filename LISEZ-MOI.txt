@@ -1,0 +1,33 @@
+BRIMATEC MAINTENANCE — PWA
+
+CONTENU
+- index.html : enveloppe de l'application installable
+- manifest.webmanifest : identité PWA
+- sw.js : cache de l'interface d'installation
+- icons/ : icônes Android / Windows
+
+IMPORTANT
+Cette PWA est une enveloppe installable qui ouvre l'application Google Apps Script existante.
+Les déclarations et rapports restent enregistrés dans Google Sheets.
+Une connexion Internet est nécessaire pour utiliser les formulaires et le tableau de bord.
+Le cache hors ligne ne met PAS en cache les formulaires Google ni les envois de données.
+
+MISE EN LIGNE (hébergement HTTPS requis)
+1. Déployez ces fichiers sur un hébergement HTTPS statique, par exemple GitHub Pages.
+2. Ouvrez l'adresse HTTPS de la PWA.
+3. Collez le lien de déploiement Apps Script qui se termine par /exec.
+4. Cliquez sur "Enregistrer et ouvrir l'application".
+5. Installez depuis le navigateur :
+   - Android : menu du navigateur > Installer l'application / Ajouter à l'écran d'accueil.
+   - Windows : menu du navigateur > Installer BRIMATEC Maintenance.
+
+LIEN APPS SCRIPT
+Utilisez le lien /exec de votre déploiement Apps Script, pas le lien /dev.
+Le déploiement Apps Script doit être accessible aux utilisateurs autorisés par votre organisation.
+Si Google bloque l'affichage dans le cadre intégré ou demande une nouvelle authentification,
+il faudra utiliser une intégration API dédiée au lieu de cette enveloppe.
+
+SÉCURITÉ
+- Ne partagez pas publiquement les feuilles Google Sheets.
+- Le code PIN d'administration de la version actuelle est un contrôle simple, pas une authentification forte.
+- Pour une utilisation industrielle réelle, ajoutez des comptes nominatifs et des droits d'accès.
